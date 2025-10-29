@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>RFID Reader Dashboard</title>
+    <meta charset="UTF-8">
+    <script>
+        async function refreshStatus() {
+            try {
+                const response = await fetch('/status');
+                const data = await response.json();
+
+                document.getElementById('status').textContent =
+                    data.connected ? '✅ Connected' : '❌ Not Connected';
+                document.getElementById('status').style.color =
+                    data.connected ? 'green' : 'red';
+
+                document.getElementById('lastTag').textContent =
+                    data.lastTag ? data.lastTag : '—';
+            } catch (e) {
+                document.getElementById('status').textContent = '⚠️ Connection Error';
+                document.getElementById('status').style.color = 'orange';
+            }
+        }
+
+        setInterval(refreshStatus, 3000);
+        window.onload = refreshStatus;
+    </script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f7f9fb;
+        }
+        h2 {
+            color: #333;
+        }
+        table {
+            width: 70%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table, th, td {
+            border: 1px solid #aaa;
+        }
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background: #f0f0f0;
+        }
+        #statusBox {
+            padding: 10px 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 6px rgba(0,0,0,0.1);
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>📡 RFID Reader Dashboard</h2>
+
+    <div id="statusBox">
+        <strong>Status:</strong> <span id="status">Checking...</span><br>
+        <strong>Last Tag:</strong> <span id="lastTag">—</span>
+    </div>
+
+    <h3>🧾 Stored Tags</h3>
+    <table>
+        <tr>
+            <th>Tag ID</th>
+            <th>Details</th>
+        </tr>
+        <tr th:each="tag : ${tags}">
+            <td th:text="${tag.tagId}"></td>
+            <td th:text="${tag.details}"></td>
+        </tr>
+    </table>
+
+</body>
+</html>

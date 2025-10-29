@@ -1,0 +1,8 @@
+com\toll\demo\DemoApplication.class
+com\toll\demo\controller\ReaderController.class
+com\toll\demo\reader\ReaderConfig.class
+com\toll\demo\service\RfidReaderServiceV2.class
+com\toll\demo\config\WebSocketConfig.class
+com\toll\demo\entity\ReaderDetails.class
+com\toll\demo\repository\ReaderDetailsRepository.class
+com\toll\demo\reader\ReaderSdkClient.class
